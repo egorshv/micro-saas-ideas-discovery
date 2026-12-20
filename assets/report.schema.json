@@ -1,0 +1,1773 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Opportunity research report v1.0",
+  "description": "Structured companion to report.md; all external facts still need human/source verification.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "enum": [
+        "1.0"
+      ]
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "as_of": {
+      "type": "string",
+      "minLength": 1,
+      "format": "date"
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "discover",
+        "evaluate",
+        "refresh"
+      ]
+    },
+    "research_status": {
+      "type": "string",
+      "enum": [
+        "live",
+        "limited",
+        "user_materials",
+        "offline_fixture"
+      ]
+    },
+    "market": {
+      "type": "string",
+      "minLength": 1
+    },
+    "founder": {
+      "type": "object",
+      "properties": {
+        "country": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "markets": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "languages": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "stack": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "hours_per_week": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 168
+        },
+        "development_weeks": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "effective_build_hours": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 1000000000000
+        },
+        "max_calendar_days": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 31
+        },
+        "budget_currency": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Z]{3}$"
+        },
+        "promotion_budget": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1000000000000
+        },
+        "max_support_hours_week": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 168
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "country",
+        "markets",
+        "languages",
+        "stack",
+        "hours_per_week",
+        "development_weeks",
+        "effective_build_hours",
+        "max_calendar_days",
+        "budget_currency",
+        "promotion_budget",
+        "max_support_hours_week",
+        "assumptions"
+      ],
+      "additionalProperties": false
+    },
+    "policy": {
+      "type": "object",
+      "properties": {
+        "lookback_days": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000000
+        },
+        "context_days": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000000
+        },
+        "min_independent_signals": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000000
+        },
+        "min_recent_signals": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000000
+        },
+        "min_commercial_signals": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000000
+        },
+        "max_finalists": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "weights": {
+          "type": "object",
+          "properties": {
+            "demand": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "distribution": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "feasibility": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "economics": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "differentiation": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          "required": [
+            "demand",
+            "distribution",
+            "feasibility",
+            "economics",
+            "differentiation"
+          ],
+          "additionalProperties": false
+        },
+        "override_reason": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        }
+      },
+      "required": [
+        "lookback_days",
+        "context_days",
+        "min_independent_signals",
+        "min_recent_signals",
+        "min_commercial_signals",
+        "max_finalists",
+        "weights",
+        "override_reason"
+      ],
+      "additionalProperties": false
+    },
+    "search": {
+      "type": "object",
+      "properties": {
+        "queries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string",
+                "minLength": 1
+              },
+              "purpose": {
+                "type": "string",
+                "enum": [
+                  "discovery",
+                  "competition",
+                  "distribution",
+                  "disconfirmation",
+                  "feasibility"
+                ]
+              },
+              "searched_at": {
+                "type": "string",
+                "minLength": 1,
+                "format": "date"
+              },
+              "outcome": {
+                "type": "string",
+                "minLength": 1
+              },
+              "evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^E[0-9]{3,}$"
+                },
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "query",
+              "purpose",
+              "searched_at",
+              "outcome",
+              "evidence_ids"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "coverage_limits": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "stopping_reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "queries",
+        "coverage_limits",
+        "stopping_reason"
+      ],
+      "additionalProperties": false
+    },
+    "shortlist": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^C[0-9]{3,}$"
+      },
+      "uniqueItems": true
+    },
+    "candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^C[0-9]{3,}$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "proposition": {
+            "type": "string",
+            "minLength": 1
+          },
+          "stage": {
+            "type": "string",
+            "enum": [
+              "preliminary",
+              "deep"
+            ]
+          },
+          "verdict": {
+            "type": "string",
+            "enum": [
+              "TEST_FIRST",
+              "RESEARCH_MORE",
+              "REJECT",
+              "BUILD_CANDIDATE"
+            ]
+          },
+          "verdict_reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^E[0-9]{3,}$"
+            },
+            "uniqueItems": true
+          },
+          "icp": {
+            "type": "object",
+            "properties": {
+              "segment": {
+                "type": "string",
+                "minLength": 1
+              },
+              "user": {
+                "type": "string",
+                "minLength": 1
+              },
+              "buyer": {
+                "type": "string",
+                "minLength": 1
+              },
+              "trigger": {
+                "type": "string",
+                "minLength": 1
+              },
+              "exclusions": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1
+              }
+            },
+            "required": [
+              "segment",
+              "user",
+              "buyer",
+              "trigger",
+              "exclusions"
+            ],
+            "additionalProperties": false
+          },
+          "why_now": {
+            "type": "string",
+            "minLength": 1
+          },
+          "claims": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^CL[0-9]{3,}$"
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "fact",
+                    "source_claim",
+                    "inference",
+                    "assumption"
+                  ]
+                },
+                "evidence_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^E[0-9]{3,}$"
+                  },
+                  "uniqueItems": true
+                },
+                "limitation": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "id",
+                "text",
+                "kind",
+                "evidence_ids",
+                "limitation"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "alternatives": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "product",
+                    "manual",
+                    "no_action"
+                  ]
+                },
+                "assessment": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "evidence_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^E[0-9]{3,}$"
+                  },
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "name",
+                "kind",
+                "assessment",
+                "evidence_ids"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "gates": {
+            "type": "object",
+            "properties": {
+              "demand": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "PASS",
+                      "FAIL",
+                      "UNKNOWN"
+                    ]
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "evidence_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "^E[0-9]{3,}$"
+                    },
+                    "uniqueItems": true
+                  },
+                  "resolve_by": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "status",
+                  "rationale",
+                  "evidence_ids",
+                  "resolve_by"
+                ],
+                "additionalProperties": false
+              },
+              "buyer_access": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "PASS",
+                      "FAIL",
+                      "UNKNOWN"
+                    ]
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "evidence_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "^E[0-9]{3,}$"
+                    },
+                    "uniqueItems": true
+                  },
+                  "resolve_by": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "status",
+                  "rationale",
+                  "evidence_ids",
+                  "resolve_by"
+                ],
+                "additionalProperties": false
+              },
+              "mvp": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "PASS",
+                      "FAIL",
+                      "UNKNOWN"
+                    ]
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "evidence_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "^E[0-9]{3,}$"
+                    },
+                    "uniqueItems": true
+                  },
+                  "resolve_by": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "status",
+                  "rationale",
+                  "evidence_ids",
+                  "resolve_by"
+                ],
+                "additionalProperties": false
+              },
+              "differentiation": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "PASS",
+                      "FAIL",
+                      "UNKNOWN"
+                    ]
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "evidence_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "^E[0-9]{3,}$"
+                    },
+                    "uniqueItems": true
+                  },
+                  "resolve_by": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "status",
+                  "rationale",
+                  "evidence_ids",
+                  "resolve_by"
+                ],
+                "additionalProperties": false
+              },
+              "recurrence_economics": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "PASS",
+                      "FAIL",
+                      "UNKNOWN"
+                    ]
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "evidence_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "^E[0-9]{3,}$"
+                    },
+                    "uniqueItems": true
+                  },
+                  "resolve_by": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "status",
+                  "rationale",
+                  "evidence_ids",
+                  "resolve_by"
+                ],
+                "additionalProperties": false
+              },
+              "access_risk": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "PASS",
+                      "FAIL",
+                      "UNKNOWN"
+                    ]
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "evidence_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "^E[0-9]{3,}$"
+                    },
+                    "uniqueItems": true
+                  },
+                  "resolve_by": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "status",
+                  "rationale",
+                  "evidence_ids",
+                  "resolve_by"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "demand",
+              "buyer_access",
+              "mvp",
+              "differentiation",
+              "recurrence_economics",
+              "access_risk"
+            ],
+            "additionalProperties": false
+          },
+          "scores": {
+            "type": "object",
+            "properties": {
+              "demand": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 5
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "evidence_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "^E[0-9]{3,}$"
+                    },
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "value",
+                  "rationale",
+                  "evidence_ids"
+                ],
+                "additionalProperties": false
+              },
+              "distribution": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 5
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "evidence_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "^E[0-9]{3,}$"
+                    },
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "value",
+                  "rationale",
+                  "evidence_ids"
+                ],
+                "additionalProperties": false
+              },
+              "feasibility": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 5
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "evidence_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "^E[0-9]{3,}$"
+                    },
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "value",
+                  "rationale",
+                  "evidence_ids"
+                ],
+                "additionalProperties": false
+              },
+              "economics": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 5
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "evidence_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "^E[0-9]{3,}$"
+                    },
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "value",
+                  "rationale",
+                  "evidence_ids"
+                ],
+                "additionalProperties": false
+              },
+              "differentiation": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 5
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "evidence_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "^E[0-9]{3,}$"
+                    },
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "value",
+                  "rationale",
+                  "evidence_ids"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "demand",
+              "distribution",
+              "feasibility",
+              "economics",
+              "differentiation"
+            ],
+            "additionalProperties": false
+          },
+          "weighted_total": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 100
+          },
+          "mvp": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "scenario": {
+                "type": "string",
+                "minLength": 1
+              },
+              "stack": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1
+              },
+              "included": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1
+              },
+              "excluded": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1
+              },
+              "manual_steps": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "tasks": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "core",
+                        "integration",
+                        "qa",
+                        "launch",
+                        "spike"
+                      ]
+                    },
+                    "hours_low": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1000000000000
+                    },
+                    "hours_high": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1000000000000
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "kind",
+                    "hours_low",
+                    "hours_high"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1
+              },
+              "contingency_hours": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1000000000000
+              },
+              "total_hours_low": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1000000000000
+              },
+              "total_hours_high": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1000000000000
+              },
+              "total_calendar_days": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000000000
+              },
+              "calendar_basis": {
+                "type": "string",
+                "minLength": 1
+              },
+              "dependencies": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "verified",
+                        "unverified",
+                        "blocked"
+                      ]
+                    },
+                    "critical": {
+                      "type": "boolean"
+                    },
+                    "lead_time_days": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "maximum": 1000000000
+                    },
+                    "included_in_calendar": {
+                      "type": "boolean"
+                    },
+                    "evidence_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "pattern": "^E[0-9]{3,}$"
+                      },
+                      "uniqueItems": true
+                    },
+                    "note": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "status",
+                    "critical",
+                    "lead_time_days",
+                    "included_in_calendar",
+                    "evidence_ids",
+                    "note"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "scenario",
+              "stack",
+              "included",
+              "excluded",
+              "manual_steps",
+              "tasks",
+              "contingency_hours",
+              "total_hours_low",
+              "total_hours_high",
+              "total_calendar_days",
+              "calendar_basis",
+              "dependencies"
+            ],
+            "additionalProperties": false
+          },
+          "economics": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "currency": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[A-Z]{3}$"
+              },
+              "price_hypothesis": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1000000000000
+              },
+              "billing_unit": {
+                "type": "string",
+                "minLength": 1
+              },
+              "price_basis": {
+                "type": "string",
+                "minLength": 1
+              },
+              "repeat_value": {
+                "type": "string",
+                "minLength": 1
+              },
+              "cost_basis": {
+                "type": "string",
+                "minLength": 1
+              },
+              "scenarios": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "enum": [
+                        "base",
+                        "stress"
+                      ]
+                    },
+                    "accounts": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 1000000000
+                    },
+                    "revenue_per_account_month": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1000000000000
+                    },
+                    "variable_cost_per_account_month": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1000000000000
+                    },
+                    "fixed_cost_month": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1000000000000
+                    },
+                    "support_hours_per_account_month": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1000000000000
+                    },
+                    "support_hours_month": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1000000000000
+                    },
+                    "surplus_before_founder_pay_and_tax": {
+                      "type": "number",
+                      "minimum": -1000000000000,
+                      "maximum": 1000000000000
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "accounts",
+                    "revenue_per_account_month",
+                    "variable_cost_per_account_month",
+                    "fixed_cost_month",
+                    "support_hours_per_account_month",
+                    "support_hours_month",
+                    "surplus_before_founder_pay_and_tax"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "excluded_costs": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1
+              }
+            },
+            "required": [
+              "currency",
+              "price_hypothesis",
+              "billing_unit",
+              "price_basis",
+              "repeat_value",
+              "cost_basis",
+              "scenarios",
+              "excluded_costs"
+            ],
+            "additionalProperties": false
+          },
+          "distribution": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "primary": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "why": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "evidence_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "^E[0-9]{3,}$"
+                    },
+                    "uniqueItems": true
+                  },
+                  "first_actions": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "minItems": 1
+                  },
+                  "rules_check": {
+                    "type": "object",
+                    "properties": {
+                      "status": {
+                        "type": "string",
+                        "enum": [
+                          "verified",
+                          "unknown",
+                          "not_applicable"
+                        ]
+                      },
+                      "checked_at": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "minLength": 1,
+                        "format": "date"
+                      },
+                      "evidence_ids": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "pattern": "^E[0-9]{3,}$"
+                        },
+                        "uniqueItems": true
+                      },
+                      "note": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "status",
+                      "checked_at",
+                      "evidence_ids",
+                      "note"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "name",
+                  "why",
+                  "evidence_ids",
+                  "first_actions",
+                  "rules_check"
+                ],
+                "additionalProperties": false
+              },
+              "backup": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "why": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "evidence_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "^E[0-9]{3,}$"
+                    },
+                    "uniqueItems": true
+                  },
+                  "first_actions": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "minItems": 1
+                  },
+                  "rules_check": {
+                    "type": "object",
+                    "properties": {
+                      "status": {
+                        "type": "string",
+                        "enum": [
+                          "verified",
+                          "unknown",
+                          "not_applicable"
+                        ]
+                      },
+                      "checked_at": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "minLength": 1,
+                        "format": "date"
+                      },
+                      "evidence_ids": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "pattern": "^E[0-9]{3,}$"
+                        },
+                        "uniqueItems": true
+                      },
+                      "note": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "status",
+                      "checked_at",
+                      "evidence_ids",
+                      "note"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "name",
+                  "why",
+                  "evidence_ids",
+                  "first_actions",
+                  "rules_check"
+                ],
+                "additionalProperties": false
+              },
+              "access_examples": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "description": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "evidence_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "pattern": "^E[0-9]{3,}$"
+                      },
+                      "uniqueItems": true
+                    }
+                  },
+                  "required": [
+                    "description",
+                    "evidence_ids"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1
+              },
+              "plan": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "weeks": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "actions": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "minItems": 1
+                    },
+                    "metric": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "budget_cap_hours": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1000000000000
+                    },
+                    "budget_cap_money": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1000000000000
+                    },
+                    "pivot_rule": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "weeks",
+                    "actions",
+                    "metric",
+                    "budget_cap_hours",
+                    "budget_cap_money",
+                    "pivot_rule"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 2
+              },
+              "currency": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[A-Z]{3}$"
+              }
+            },
+            "required": [
+              "primary",
+              "backup",
+              "access_examples",
+              "plan",
+              "currency"
+            ],
+            "additionalProperties": false
+          },
+          "experiment": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "hypothesis": {
+                "type": "string",
+                "minLength": 1
+              },
+              "offer": {
+                "type": "string",
+                "minLength": 1
+              },
+              "price": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1000000000000
+              },
+              "currency": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[A-Z]{3}$"
+              },
+              "duration_days": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000000000
+              },
+              "budget_cap_money": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1000000000000
+              },
+              "budget_cap_hours": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1000000000000
+              },
+              "sample_criteria": {
+                "type": "string",
+                "minLength": 1
+              },
+              "targets": {
+                "type": "object",
+                "properties": {
+                  "contacts": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000000
+                  },
+                  "conversations": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000000
+                  },
+                  "paid_pilots": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000000
+                  }
+                },
+                "required": [
+                  "contacts",
+                  "conversations",
+                  "paid_pilots"
+                ],
+                "additionalProperties": false
+              },
+              "success_criteria": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1
+              },
+              "pass_action": {
+                "type": "string",
+                "minLength": 1
+              },
+              "fail_action": {
+                "type": "string",
+                "minLength": 1
+              },
+              "inconclusive_action": {
+                "type": "string",
+                "minLength": 1
+              },
+              "outcome": {
+                "type": "string",
+                "enum": [
+                  "planned",
+                  "inconclusive",
+                  "pass",
+                  "fail"
+                ]
+              },
+              "actual": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "contacts": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000000
+                  },
+                  "conversations": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000000
+                  },
+                  "paid_pilots": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000000
+                  }
+                },
+                "required": [
+                  "contacts",
+                  "conversations",
+                  "paid_pilots"
+                ],
+                "additionalProperties": false
+              },
+              "payment_evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^E[0-9]{3,}$"
+                },
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "hypothesis",
+              "offer",
+              "price",
+              "currency",
+              "duration_days",
+              "budget_cap_money",
+              "budget_cap_hours",
+              "sample_criteria",
+              "targets",
+              "success_criteria",
+              "pass_action",
+              "fail_action",
+              "inconclusive_action",
+              "outcome",
+              "actual",
+              "payment_evidence_ids"
+            ],
+            "additionalProperties": false
+          },
+          "counterarguments": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "unknowns": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "kill_criteria": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "revisit_when": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "proposition",
+          "stage",
+          "verdict",
+          "verdict_reason",
+          "confidence",
+          "evidence_ids",
+          "icp",
+          "why_now",
+          "claims",
+          "alternatives",
+          "gates",
+          "scores",
+          "weighted_total",
+          "mvp",
+          "economics",
+          "distribution",
+          "experiment",
+          "counterarguments",
+          "unknowns",
+          "kill_criteria",
+          "revisit_when"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "previous_run": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "report_ref": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "run_id",
+        "report_ref"
+      ],
+      "additionalProperties": false
+    },
+    "change_log": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "candidate_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "pattern": "^C[0-9]{3,}$"
+          },
+          "change": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^E[0-9]{3,}$"
+            },
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "candidate_id",
+          "change",
+          "evidence_ids"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "run_id",
+    "as_of",
+    "mode",
+    "research_status",
+    "market",
+    "founder",
+    "policy",
+    "search",
+    "shortlist",
+    "candidates",
+    "previous_run",
+    "change_log"
+  ],
+  "additionalProperties": false
+}

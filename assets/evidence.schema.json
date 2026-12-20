@@ -1,0 +1,223 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Evidence record v1.0",
+  "description": "One observation per JSONL line; semantic and cross-record checks live in validate_report.py.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "enum": [
+        "1.0"
+      ]
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^E[0-9]{3,}$"
+    },
+    "candidate_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^C[0-9]{3,}$"
+      },
+      "uniqueItems": true
+    },
+    "source_kind": {
+      "type": "string",
+      "enum": [
+        "user_post",
+        "review",
+        "job_post",
+        "official_docs",
+        "pricing",
+        "news",
+        "experiment_artifact",
+        "interview_note",
+        "directory",
+        "community_rules"
+      ]
+    },
+    "url": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "format": "uri"
+    },
+    "artifact_ref": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "published_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "format": "date"
+    },
+    "event_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "format": "date"
+    },
+    "checked_at": {
+      "type": "string",
+      "minLength": 1,
+      "format": "date"
+    },
+    "access": {
+      "type": "string",
+      "enum": [
+        "read",
+        "supplied",
+        "snippet",
+        "unavailable"
+      ]
+    },
+    "publisher": {
+      "type": "string",
+      "minLength": 1
+    },
+    "actor_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "organization_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "actor_role": {
+      "type": "string",
+      "minLength": 1
+    },
+    "icp_fit": {
+      "type": "string",
+      "enum": [
+        "yes",
+        "no",
+        "unknown"
+      ]
+    },
+    "origin_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "independence_basis": {
+      "type": "string",
+      "minLength": 1
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "commercial_signal": {
+      "type": "string",
+      "enum": [
+        "attention",
+        "problem",
+        "purchase_intent",
+        "reported_spend",
+        "verified_payment",
+        "context"
+      ]
+    },
+    "epistemic_status": {
+      "type": "string",
+      "enum": [
+        "observed_fact",
+        "source_claim",
+        "researcher_inference"
+      ]
+    },
+    "payment_for": {
+      "type": "string",
+      "enum": [
+        "none",
+        "existing_solution",
+        "proposed_product"
+      ]
+    },
+    "stance": {
+      "type": "string",
+      "enum": [
+        "supports",
+        "contradicts",
+        "context"
+      ]
+    },
+    "reliability": {
+      "type": "string",
+      "enum": [
+        "high",
+        "medium",
+        "low",
+        "unknown"
+      ]
+    },
+    "claim_scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "synthetic": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "schema_version",
+    "id",
+    "candidate_ids",
+    "source_kind",
+    "url",
+    "artifact_ref",
+    "title",
+    "published_at",
+    "event_at",
+    "checked_at",
+    "access",
+    "publisher",
+    "actor_id",
+    "organization_id",
+    "actor_role",
+    "icp_fit",
+    "origin_id",
+    "independence_basis",
+    "summary",
+    "commercial_signal",
+    "epistemic_status",
+    "payment_for",
+    "stance",
+    "reliability",
+    "claim_scope",
+    "limitations",
+    "synthetic"
+  ],
+  "additionalProperties": false
+}

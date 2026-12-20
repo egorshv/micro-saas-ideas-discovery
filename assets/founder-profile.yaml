@@ -1,0 +1,39 @@
+# Заполняйте вне репозитория. null означает «неизвестно», не «нет ограничений».
+profile_version: "1.0"
+updated_at: null
+market:
+  countries: []
+  languages: []
+  preferred_segments: []
+  excluded_segments: []
+founder:
+  country: null
+  familiar_stack: []
+  domain_experience: []
+  hours_per_week: null
+  existing_audience: []
+constraints:
+  development_weeks: 4
+  default_build_hours_if_unknown: 160
+  max_calendar_days: 28
+  promotion_weeks: 8
+  budget_currency: EUR
+  build_budget: null
+  promotion_budget: null
+  max_support_hours_week: null
+  permitted_sales_methods: []
+  forbidden_sales_methods: []
+  sensitive_data_tolerance: null
+research:
+  mode: discover
+  lookback_days: 90
+  context_days: 365
+  min_independent_signals: 3
+  min_recent_signals: 2
+  min_commercial_signals: 1
+  max_finalists: 3
+  query_budget: 20
+  opened_page_budget: 40
+  override_reason: null
+# В отчёте укажите конкретные допущения и их влияние, не только «данные неполные».
+assumptions: []

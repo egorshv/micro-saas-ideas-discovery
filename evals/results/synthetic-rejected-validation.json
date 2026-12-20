@@ -1,0 +1,28 @@
+{
+  "ok": true,
+  "errors": 0,
+  "warnings": 1,
+  "issues": [
+    {
+      "severity": "warning",
+      "code": "synthetic.allowed",
+      "path": "report",
+      "message": "TEST MODE: synthetic records are allowed for mechanics only."
+    }
+  ],
+  "statistics": {
+    "C002": {
+      "eligible_records": 0,
+      "independent_signals": 0,
+      "recent_signals": 0,
+      "commercial_signals": 0,
+      "groups": []
+    },
+    "evidence_records": 0,
+    "candidates": 1,
+    "shortlisted": 0
+  },
+  "scope": "Offline consistency only; not source verification or market validation.",
+  "exit_code": 0,
+  "strict": false
+}

@@ -1,0 +1,27 @@
+{
+  "release": "1.0.0",
+  "prepared_as_of": "2026-12-20",
+  "python_runtime": "3.13.5",
+  "unit_tests": {
+    "count": 100,
+    "passed": 100,
+    "failed": 0,
+    "command": "python3 -m unittest discover -s tests -v"
+  },
+  "independent_schema_check": "passed",
+  "independent_check_packages": {
+    "jsonschema": "4.26.0",
+    "PyYAML": "6.0.3"
+  },
+  "behavioral_fixture_cases": {
+    "defined": 14,
+    "independent_llm_runs_executed": 0
+  },
+  "live_cases": {
+    "defined": 3,
+    "executed": 0
+  },
+  "baseline_comparison": "not_run",
+  "github_actions": "not_run",
+  "official_skills_ref_cli": "not_run"
+}

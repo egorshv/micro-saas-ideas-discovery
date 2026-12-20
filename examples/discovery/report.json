@@ -1,0 +1,535 @@
+{
+  "schema_version": "1.0",
+  "run_id": "synthetic-discovery-2026-12-20",
+  "as_of": "2026-12-20",
+  "mode": "discover",
+  "research_status": "offline_fixture",
+  "market": "Вымышленный англоязычный B2B-сегмент локализационных агентств",
+  "founder": {
+    "country": "Austria (synthetic profile)",
+    "markets": [
+      "English-speaking agencies (synthetic)"
+    ],
+    "languages": [
+      "en"
+    ],
+    "stack": [
+      "Python",
+      "TypeScript",
+      "PostgreSQL"
+    ],
+    "hours_per_week": 40,
+    "development_weeks": 4,
+    "effective_build_hours": 160,
+    "max_calendar_days": 28,
+    "budget_currency": "EUR",
+    "promotion_budget": 300,
+    "max_support_hours_week": 5,
+    "assumptions": [
+      "Весь профиль и рынок вымышлены для проверки формата; страна не относится к пользователю."
+    ]
+  },
+  "policy": {
+    "lookback_days": 90,
+    "context_days": 365,
+    "min_independent_signals": 3,
+    "min_recent_signals": 2,
+    "min_commercial_signals": 1,
+    "max_finalists": 3,
+    "weights": {
+      "demand": 30,
+      "distribution": 25,
+      "feasibility": 20,
+      "economics": 15,
+      "differentiation": 10
+    },
+    "override_reason": null
+  },
+  "search": {
+    "queries": [
+      {
+        "query": "SYNTHETIC: localization agency CSV comparison weekly",
+        "purpose": "discovery",
+        "searched_at": "2026-12-20",
+        "outcome": "Только учебный журнал; поиск не выполнялся.",
+        "evidence_ids": [
+          "E001",
+          "E002",
+          "E003"
+        ]
+      },
+      {
+        "query": "SYNTHETIC: existing free comparison template",
+        "purpose": "disconfirmation",
+        "searched_at": "2026-12-20",
+        "outcome": "Только вымышленная альтернатива.",
+        "evidence_ids": [
+          "E004"
+        ]
+      }
+    ],
+    "coverage_limits": [
+      "Все данные синтетические; браузерный поиск не выполнялся."
+    ],
+    "stopping_reason": "Цель — показать формат и проверить механику; это не завершённое исследование рынка."
+  },
+  "shortlist": [
+    "C001"
+  ],
+  "candidates": [
+    {
+      "id": "C001",
+      "name": "СИНТЕТИЧЕСКИЙ ПРИМЕР: Agency CSV Diff",
+      "proposition": "Для небольшого локализационного агентства сравнить два еженедельных CSV и получить список пропусков без ручной перенастройки.",
+      "stage": "deep",
+      "verdict": "TEST_FIRST",
+      "verdict_reason": "Только в учебном сценарии пройдены шесть проверок; реальный спрос и оплата не установлены.",
+      "confidence": "medium",
+      "evidence_ids": [
+        "E001",
+        "E002",
+        "E003",
+        "E004",
+        "E005",
+        "E006",
+        "E007",
+        "E008"
+      ],
+      "icp": {
+        "segment": "Вымышленное локализационное агентство с 3–12 менеджерами и еженедельными CSV-выгрузками",
+        "user": "Project manager, сверяющий статусы и согласованный объём",
+        "buyer": "Владелец или руководитель операций",
+        "trigger": "Повторная ошибка в еженедельной сверке перед отправкой отчёта клиенту",
+        "exclusions": [
+          "Разовая миграция данных",
+          "Нужны десять прямых интеграций",
+          "Требуется обработка чувствительных текстов вместо метаданных задач"
+        ]
+      },
+      "why_now": "В учебном источнике E002 есть недавний поиск замены; это повод тестировать, а не рыночный тренд.",
+      "claims": [
+        {
+          "id": "CL001",
+          "text": "Два вымышленных автора описывают текущую проблему и поиск решения.",
+          "kind": "source_claim",
+          "evidence_ids": [
+            "E001",
+            "E002"
+          ],
+          "limitation": "Не репрезентативная выборка; сведения вымышлены."
+        },
+        {
+          "id": "CL002",
+          "text": "Существующая альтернатива в учебном сценарии уже сравнивает строки.",
+          "kind": "fact",
+          "evidence_ids": [
+            "E004"
+          ],
+          "limitation": "Факт только внутри учебного сценария."
+        },
+        {
+          "id": "CL003",
+          "text": "Сохранение схемы сопоставления может быть причиной переключения.",
+          "kind": "inference",
+          "evidence_ids": [
+            "E001",
+            "E004"
+          ],
+          "limitation": "Переключение не наблюдалось; требуется тест оффера."
+        },
+        {
+          "id": "CL004",
+          "text": "Цена 39 EUR в месяц пригодна для первого теста.",
+          "kind": "assumption",
+          "evidence_ids": [],
+          "limitation": "Ценовая гипотеза, не измеренная готовность платить."
+        }
+      ],
+      "alternatives": [
+        {
+          "name": "Вымышленный бесплатный шаблон",
+          "kind": "product",
+          "assessment": "Делает базовую сверку, предполагаемый разрыв — повторная настройка.",
+          "evidence_ids": [
+            "E004"
+          ]
+        },
+        {
+          "name": "Ручная работа ассистента",
+          "kind": "manual",
+          "assessment": "Расходы только заявлены автором; источник не подтверждает сумму оплаты.",
+          "evidence_ids": [
+            "E003"
+          ]
+        },
+        {
+          "name": "Не менять процесс",
+          "kind": "no_action",
+          "assessment": "Может быть рациональным при редких ошибках; это контраргумент.",
+          "evidence_ids": [
+            "E001"
+          ]
+        }
+      ],
+      "gates": {
+        "demand": {
+          "status": "PASS",
+          "rationale": "В учебных данных 3 независимых сигнала, 2 свежих, 2 коммерческих.",
+          "evidence_ids": [
+            "E001",
+            "E002",
+            "E003"
+          ],
+          "resolve_by": null
+        },
+        "buyer_access": {
+          "status": "PASS",
+          "rationale": "Учебные правила и каталог дают конкретный путь; внешние действия не выполнены.",
+          "evidence_ids": [
+            "E005",
+            "E007"
+          ],
+          "resolve_by": null
+        },
+        "mvp": {
+          "status": "PASS",
+          "rationale": "Верхняя оценка 116 часов и 21 день в пределах бюджета.",
+          "evidence_ids": [
+            "E008"
+          ],
+          "resolve_by": null
+        },
+        "differentiation": {
+          "status": "PASS",
+          "rationale": "Учебный разрыв — сохраняемое сопоставление колонок для повторной сверки.",
+          "evidence_ids": [
+            "E001",
+            "E004"
+          ],
+          "resolve_by": null
+        },
+        "recurrence_economics": {
+          "status": "PASS",
+          "rationale": "Еженедельная повторяемость и два расходных сценария; цена остаётся гипотезой.",
+          "evidence_ids": [
+            "E001",
+            "E003"
+          ],
+          "resolve_by": null
+        },
+        "access_risk": {
+          "status": "PASS",
+          "rationale": "Доступ и платежный путь подтверждены только в вымышленном сценарии.",
+          "evidence_ids": [
+            "E006",
+            "E008"
+          ],
+          "resolve_by": null
+        }
+      },
+      "scores": {
+        "demand": {
+          "value": 3,
+          "rationale": "Порог достигнут, реальных платежей за предлагаемое решение нет.",
+          "evidence_ids": [
+            "E001",
+            "E002",
+            "E003"
+          ]
+        },
+        "distribution": {
+          "value": 3,
+          "rationale": "Проверяемый в учебном сценарии канал без собственной аудитории.",
+          "evidence_ids": [
+            "E005",
+            "E007"
+          ]
+        },
+        "feasibility": {
+          "value": 4,
+          "rationale": "Один CSV-сценарий, знакомый стек, заметный резерв.",
+          "evidence_ids": [
+            "E008"
+          ]
+        },
+        "economics": {
+          "value": 3,
+          "rationale": "Повторная задача и посильные сценарии; цена не проверена.",
+          "evidence_ids": [
+            "E001",
+            "E003"
+          ]
+        },
+        "differentiation": {
+          "value": 3,
+          "rationale": "Есть узкий разрыв, но бесплатная альтернатива сильна.",
+          "evidence_ids": [
+            "E004"
+          ]
+        }
+      },
+      "weighted_total": 64,
+      "mvp": {
+        "scenario": "Загрузить два CSV → сохранить сопоставление ключей → получить объяснимый список расхождений.",
+        "stack": [
+          "Python",
+          "TypeScript",
+          "PostgreSQL"
+        ],
+        "included": [
+          "Два CSV",
+          "Сохранение схемы",
+          "Отчёт расхождений",
+          "Удаление загруженных файлов"
+        ],
+        "excluded": [
+          "Прямые интеграции с TMS",
+          "Командные роли",
+          "AI-перевод",
+          "Обработка исходных текстов"
+        ],
+        "manual_steps": [
+          "Первое сопоставление колонок с клиентом",
+          "Индивидуальный счёт на этапе пилота"
+        ],
+        "tasks": [
+          {
+            "name": "CSV и сопоставление",
+            "kind": "core",
+            "hours_low": 12,
+            "hours_high": 18
+          },
+          {
+            "name": "Сравнение и отчёт",
+            "kind": "core",
+            "hours_low": 9,
+            "hours_high": 14
+          },
+          {
+            "name": "Сохранённые правила",
+            "kind": "core",
+            "hours_low": 6,
+            "hours_high": 10
+          },
+          {
+            "name": "Авторизация и оплата",
+            "kind": "integration",
+            "hours_low": 8,
+            "hours_high": 12
+          },
+          {
+            "name": "QA и удаление данных",
+            "kind": "qa",
+            "hours_low": 12,
+            "hours_high": 18
+          },
+          {
+            "name": "Деплой и onboarding",
+            "kind": "launch",
+            "hours_low": 8,
+            "hours_high": 12
+          },
+          {
+            "name": "Проверка примеров",
+            "kind": "spike",
+            "hours_low": 5,
+            "hours_high": 8
+          }
+        ],
+        "contingency_hours": 24,
+        "total_hours_low": 84,
+        "total_hours_high": 116,
+        "total_calendar_days": 21,
+        "calendar_basis": "Последовательная основная работа; однодневное ожидание платежной настройки включено; 7 дней до лимита остаются запасом.",
+        "dependencies": [
+          {
+            "name": "Два тестовых CSV без приватных текстов",
+            "status": "verified",
+            "critical": true,
+            "lead_time_days": 0,
+            "included_in_calendar": true,
+            "evidence_ids": [
+              "E008"
+            ],
+            "note": "Вымышленный доступ подтверждён внутри сценария."
+          },
+          {
+            "name": "Пилотный платёжный путь",
+            "status": "verified",
+            "critical": true,
+            "lead_time_days": 1,
+            "included_in_calendar": true,
+            "evidence_ids": [
+              "E006"
+            ],
+            "note": "Только учебная зависимость, не обещание работы реального провайдера."
+          }
+        ]
+      },
+      "economics": {
+        "currency": "EUR",
+        "price_hypothesis": 39,
+        "billing_unit": "Аккаунт агентства в месяц",
+        "price_basis": "Тестовая гипотеза ниже заявленного в E002 бюджета; не доказанная цена.",
+        "repeat_value": "Сверка повторяется каждую неделю; разовым проектам подписка не предлагается.",
+        "cost_basis": "Все числовые расходы — явно вымышленные предположения. Для реального запуска нужны актуальные тарифы.",
+        "scenarios": [
+          {
+            "name": "base",
+            "accounts": 20,
+            "revenue_per_account_month": 39,
+            "variable_cost_per_account_month": 4,
+            "fixed_cost_month": 25,
+            "support_hours_per_account_month": 0.2,
+            "support_hours_month": 4,
+            "surplus_before_founder_pay_and_tax": 675
+          },
+          {
+            "name": "stress",
+            "accounts": 10,
+            "revenue_per_account_month": 29,
+            "variable_cost_per_account_month": 9,
+            "fixed_cost_month": 35,
+            "support_hours_per_account_month": 0.75,
+            "support_hours_month": 7.5,
+            "surplus_before_founder_pay_and_tax": 165
+          }
+        ],
+        "excluded_costs": [
+          "Труд основателя",
+          "Налоги",
+          "Единовременная разработка",
+          "Привлечение учитывается отдельно в плане, не в месячном остатке"
+        ]
+      },
+      "distribution": {
+        "currency": "EUR",
+        "primary": {
+          "name": "Вымышленное профильное сообщество с разрешённым разбором",
+          "why": "Менеджеры обсуждают именно еженедельные процессы.",
+          "evidence_ids": [
+            "E005"
+          ],
+          "first_actions": [
+            "Согласовать формат с модератором",
+            "Показать обезличенный пример до/после",
+            "Принимать только добровольные заявки на пилот"
+          ],
+          "rules_check": {
+            "status": "verified",
+            "checked_at": "2026-12-20",
+            "evidence_ids": [
+              "E005"
+            ],
+            "note": "Учебные правила разрешают согласованный разбор; массовая реклама запрещена."
+          }
+        },
+        "backup": {
+          "name": "Партнёрский контакт с небольшими интеграторами",
+          "why": "Интеграторы видят повторные проблемы экспорта.",
+          "evidence_ids": [
+            "E007"
+          ],
+          "first_actions": [
+            "Отобрать интеграторов по публичному описанию услуг",
+            "Проверить законный и разрешённый способ индивидуального контакта"
+          ],
+          "rules_check": {
+            "status": "not_applicable",
+            "checked_at": null,
+            "evidence_ids": [],
+            "note": "Это категория индивидуального партнёрства, не площадка размещения; контакт требует отдельного разрешения и проверки правил."
+          }
+        },
+        "access_examples": [
+          {
+            "description": "Вымышленная категория компаний в каталоге; не подтверждённые лиды.",
+            "evidence_ids": [
+              "E007"
+            ]
+          },
+          {
+            "description": "Разрешённая учебная тема в сообществе.",
+            "evidence_ids": [
+              "E005"
+            ]
+          }
+        ],
+        "plan": [
+          {
+            "weeks": "1–2",
+            "actions": [
+              "Согласовать разбор",
+              "Предложить ограниченный платный пилот"
+            ],
+            "metric": "30 подходящих контактов/заявок, 5 предметных разговоров, 2 оплаты как параметры теста",
+            "budget_cap_hours": 16,
+            "budget_cap_money": 80,
+            "pivot_rule": "Нет разговоров: проверить канал и выборку до вывода о спросе."
+          },
+          {
+            "weeks": "3–4",
+            "actions": [
+              "Подключить пилоты",
+              "Измерить получение отчёта и ошибки onboarding"
+            ],
+            "metric": "Пилот самостоятельно получает полезный отчёт",
+            "budget_cap_hours": 16,
+            "budget_cap_money": 100,
+            "pivot_rule": "Есть разговоры, нет оплаты: проверить оффер, доверие и цену."
+          },
+          {
+            "weeks": "5–8",
+            "actions": [
+              "Проверить повторное использование",
+              "Уточнить поддержку и партнёрский путь"
+            ],
+            "metric": "Повторная сверка и фактические часы поддержки",
+            "budget_cap_hours": 24,
+            "budget_cap_money": 60,
+            "pivot_rule": "Нет повторного использования: не масштабировать подписку."
+          }
+        ]
+      },
+      "experiment": {
+        "hypothesis": "Узкий ICP заплатит за повторяемую сверку без перенастройки.",
+        "offer": "Пилот для двух CSV и одного шаблона сопоставления.",
+        "price": 39,
+        "currency": "EUR",
+        "duration_days": 14,
+        "budget_cap_money": 50,
+        "budget_cap_hours": 10,
+        "sample_criteria": "Небольшое агентство с еженедельной сверкой; не разовая миграция. Бюджет теста включён в первые 80 EUR плана.",
+        "targets": {
+          "contacts": 30,
+          "conversations": 5,
+          "paid_pilots": 2
+        },
+        "success_criteria": [
+          "Два независимых подходящих клиента оплачивают пилот по заявленной цене.",
+          "На тестовых данных получен полезный результат."
+        ],
+        "pass_action": "Перепроверить оставшиеся риски и построить ограниченный MVP.",
+        "fail_action": "Проверить, провалились канал, ICP, оффер или сама проблема; обновить проверки.",
+        "inconclusive_action": "Сделать следующий небольшой различающий тест, не объявлять спрос доказанным.",
+        "outcome": "planned",
+        "actual": null,
+        "payment_evidence_ids": []
+      },
+      "counterarguments": [
+        "Бесплатного шаблона может быть достаточно.",
+        "Пользователи могут предпочесть встроенную функцию TMS."
+      ],
+      "unknowns": [
+        "Реальная готовность переключиться и платить за этот оффер не проверена."
+      ],
+      "kill_criteria": [
+        "Пилоты не используют повторную сверку.",
+        "Выясняется необходимость десяти интеграций до первой ценности."
+      ],
+      "revisit_when": "После фактического теста оффера; учебные данные не переносить в реальное исследование."
+    }
+  ],
+  "previous_run": null,
+  "change_log": []
+}

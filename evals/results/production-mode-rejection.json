@@ -1,0 +1,94 @@
+{
+  "ok": false,
+  "errors": 12,
+  "warnings": 0,
+  "issues": [
+    {
+      "severity": "error",
+      "code": "synthetic.mode",
+      "path": "report.research_status",
+      "message": "Offline fixtures require --allow-synthetic; never treat them as market evidence."
+    },
+    {
+      "severity": "error",
+      "code": "synthetic.record",
+      "path": "evidence.E001",
+      "message": "Synthetic records cannot validate a real research report."
+    },
+    {
+      "severity": "error",
+      "code": "synthetic.record",
+      "path": "evidence.E002",
+      "message": "Synthetic records cannot validate a real research report."
+    },
+    {
+      "severity": "error",
+      "code": "synthetic.record",
+      "path": "evidence.E003",
+      "message": "Synthetic records cannot validate a real research report."
+    },
+    {
+      "severity": "error",
+      "code": "synthetic.record",
+      "path": "evidence.E004",
+      "message": "Synthetic records cannot validate a real research report."
+    },
+    {
+      "severity": "error",
+      "code": "synthetic.record",
+      "path": "evidence.E005",
+      "message": "Synthetic records cannot validate a real research report."
+    },
+    {
+      "severity": "error",
+      "code": "synthetic.record",
+      "path": "evidence.E006",
+      "message": "Synthetic records cannot validate a real research report."
+    },
+    {
+      "severity": "error",
+      "code": "synthetic.record",
+      "path": "evidence.E007",
+      "message": "Synthetic records cannot validate a real research report."
+    },
+    {
+      "severity": "error",
+      "code": "synthetic.record",
+      "path": "evidence.E008",
+      "message": "Synthetic records cannot validate a real research report."
+    },
+    {
+      "severity": "error",
+      "code": "demand.threshold",
+      "path": "report.candidates.C001",
+      "message": "independent_signals=0 is below 3; demand cannot PASS."
+    },
+    {
+      "severity": "error",
+      "code": "demand.threshold",
+      "path": "report.candidates.C001",
+      "message": "recent_signals=0 is below 2; demand cannot PASS."
+    },
+    {
+      "severity": "error",
+      "code": "demand.threshold",
+      "path": "report.candidates.C001",
+      "message": "commercial_signals=0 is below 1; demand cannot PASS."
+    }
+  ],
+  "statistics": {
+    "C001": {
+      "eligible_records": 0,
+      "independent_signals": 0,
+      "recent_signals": 0,
+      "commercial_signals": 0,
+      "groups": []
+    },
+    "evidence_records": 8,
+    "candidates": 1,
+    "shortlisted": 1
+  },
+  "scope": "Offline consistency only; not source verification or market validation.",
+  "exit_code": 1,
+  "strict": false
+}

@@ -1,0 +1,212 @@
+{
+  "schema_version": "1.0",
+  "run_id": "synthetic-reject-2026-12-20",
+  "as_of": "2026-12-20",
+  "mode": "evaluate",
+  "research_status": "offline_fixture",
+  "market": "Вымышленный англоязычный B2B-сегмент локализационных агентств",
+  "founder": {
+    "country": "Austria (synthetic profile)",
+    "markets": [
+      "English-speaking agencies (synthetic)"
+    ],
+    "languages": [
+      "en"
+    ],
+    "stack": [
+      "Python",
+      "TypeScript",
+      "PostgreSQL"
+    ],
+    "hours_per_week": 40,
+    "development_weeks": 4,
+    "effective_build_hours": 160,
+    "max_calendar_days": 28,
+    "budget_currency": "EUR",
+    "promotion_budget": 300,
+    "max_support_hours_week": 5,
+    "assumptions": [
+      "Весь профиль и рынок вымышлены для проверки формата; страна не относится к пользователю."
+    ]
+  },
+  "policy": {
+    "lookback_days": 90,
+    "context_days": 365,
+    "min_independent_signals": 3,
+    "min_recent_signals": 2,
+    "min_commercial_signals": 1,
+    "max_finalists": 3,
+    "weights": {
+      "demand": 30,
+      "distribution": 25,
+      "feasibility": 20,
+      "economics": 15,
+      "differentiation": 10
+    },
+    "override_reason": null
+  },
+  "search": {
+    "queries": [],
+    "coverage_limits": [
+      "Все данные синтетические; браузерный поиск не выполнялся."
+    ],
+    "stopping_reason": "Цель — показать формат и проверить механику; это не завершённое исследование рынка."
+  },
+  "shortlist": [],
+  "candidates": [
+    {
+      "id": "C002",
+      "name": "СИНТЕТИЧЕСКИЙ ОТКАЗ: универсальная ERP для агентства",
+      "proposition": "Заменить все системы агентства десятью интеграциями и сложными ролями.",
+      "stage": "preliminary",
+      "verdict": "REJECT",
+      "verdict_reason": "Выбранный объём не помещается в 160 часов; это отказ по масштабу, не доказательство отсутствия рынка.",
+      "confidence": "low",
+      "evidence_ids": [],
+      "icp": {
+        "segment": "Вымышленное локализационное агентство с 3–12 менеджерами и еженедельными CSV-выгрузками",
+        "user": "Project manager, сверяющий статусы и согласованный объём",
+        "buyer": "Владелец или руководитель операций",
+        "trigger": "Повторная ошибка в еженедельной сверке перед отправкой отчёта клиенту",
+        "exclusions": [
+          "Разовая миграция данных",
+          "Нужны десять прямых интеграций",
+          "Требуется обработка чувствительных текстов вместо метаданных задач"
+        ]
+      },
+      "why_now": "Не установлено; исследование рынка не нужно для отказа по заданному объёму.",
+      "claims": [],
+      "alternatives": [],
+      "gates": {
+        "demand": {
+          "status": "UNKNOWN",
+          "rationale": "Не исследовано; недостаток информации не равен отсутствию спроса.",
+          "evidence_ids": [],
+          "resolve_by": "Проверить после сокращения объёма."
+        },
+        "buyer_access": {
+          "status": "UNKNOWN",
+          "rationale": "Не исследовано; недостаток информации не равен отсутствию спроса.",
+          "evidence_ids": [],
+          "resolve_by": "Проверить после сокращения объёма."
+        },
+        "mvp": {
+          "status": "FAIL",
+          "rationale": "Даже нижняя оценка значительно превышает бюджет.",
+          "evidence_ids": [],
+          "resolve_by": null
+        },
+        "differentiation": {
+          "status": "UNKNOWN",
+          "rationale": "Не исследовано; недостаток информации не равен отсутствию спроса.",
+          "evidence_ids": [],
+          "resolve_by": "Проверить после сокращения объёма."
+        },
+        "recurrence_economics": {
+          "status": "UNKNOWN",
+          "rationale": "Не исследовано; недостаток информации не равен отсутствию спроса.",
+          "evidence_ids": [],
+          "resolve_by": "Проверить после сокращения объёма."
+        },
+        "access_risk": {
+          "status": "UNKNOWN",
+          "rationale": "Не исследовано; недостаток информации не равен отсутствию спроса.",
+          "evidence_ids": [],
+          "resolve_by": "Проверить после сокращения объёма."
+        }
+      },
+      "scores": {
+        "demand": {
+          "value": null,
+          "rationale": "Не исследовано.",
+          "evidence_ids": []
+        },
+        "distribution": {
+          "value": null,
+          "rationale": "Не исследовано.",
+          "evidence_ids": []
+        },
+        "feasibility": {
+          "value": 0,
+          "rationale": "Не помещается в бюджет.",
+          "evidence_ids": []
+        },
+        "economics": {
+          "value": null,
+          "rationale": "Не исследовано.",
+          "evidence_ids": []
+        },
+        "differentiation": {
+          "value": null,
+          "rationale": "Не исследовано.",
+          "evidence_ids": []
+        }
+      },
+      "weighted_total": null,
+      "mvp": {
+        "scenario": "Полная замена рабочего процесса агентства.",
+        "stack": [
+          "Python",
+          "TypeScript",
+          "PostgreSQL"
+        ],
+        "included": [
+          "ERP",
+          "10 интеграций",
+          "Роли и миграция"
+        ],
+        "excluded": [
+          "Мобильные приложения"
+        ],
+        "manual_steps": [],
+        "tasks": [
+          {
+            "name": "Сложная модель и сценарии",
+            "kind": "core",
+            "hours_low": 320,
+            "hours_high": 480
+          },
+          {
+            "name": "Интеграции",
+            "kind": "integration",
+            "hours_low": 80,
+            "hours_high": 160
+          },
+          {
+            "name": "QA",
+            "kind": "qa",
+            "hours_low": 40,
+            "hours_high": 80
+          },
+          {
+            "name": "Запуск",
+            "kind": "launch",
+            "hours_low": 16,
+            "hours_high": 24
+          }
+        ],
+        "contingency_hours": 80,
+        "total_hours_low": 536,
+        "total_hours_high": 824,
+        "total_calendar_days": 120,
+        "calendar_basis": "Иллюстративная оценка объёма; уже нижняя граница несовместима с месячным ограничением.",
+        "dependencies": []
+      },
+      "economics": null,
+      "distribution": null,
+      "experiment": null,
+      "counterarguments": [
+        "Узкая часть процесса может оказаться пригодной для MVP."
+      ],
+      "unknowns": [
+        "Рыночный спрос не исследован."
+      ],
+      "kill_criteria": [
+        "Нельзя исключить комплексные интеграции из первой версии."
+      ],
+      "revisit_when": "После сужения до одного сценария без десяти интеграций."
+    }
+  ],
+  "previous_run": null,
+  "change_log": []
+}
