@@ -12,6 +12,10 @@ jobs:
   tests:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    # Test the skill in its installation directory, even when the repository name differs.
+    defaults:
+      run:
+        working-directory: micro-saas-opportunity-scout
     strategy:
       fail-fast: false
       matrix:
@@ -19,6 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          path: micro-saas-opportunity-scout
           persist-credentials: false
       - uses: actions/setup-python@v7
         with:
